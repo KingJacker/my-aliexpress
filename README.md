@@ -67,7 +67,7 @@ one of its items.
   structure probably changed; please open an issue with the page URL.
 - Sorting only re-orders the results already loaded on the page. It can't fix what
   AliExpress's search returns.
-- Tested on the desktop site in German and English. Other languages should work but are
+- Tested on the desktop site in German (verified 2026-12-22). Other languages should work but are
   less tested.
 
 ## Privacy
@@ -77,6 +77,11 @@ one of its items.
 - No requests to any server, no identifiers, no analytics.
 - Stored in your browser: your settings and the remembered store numbers (store ID, name,
   positive feedback, followers, date). Removing the extension deletes them.
+
+## Development
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for how to work on it, how releases are made, and
+the AliExpress page quirks that break things quietly.
 
 ## License
 
