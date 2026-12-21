@@ -1,0 +1,80 @@
+# My AliExpress
+
+A small browser extension that makes AliExpress less annoying. Everything runs locally on
+the page: no servers, no tracking, no affiliate links, no analytics.
+
+Many AliExpress helper extensions earn money by rewriting your links into affiliate links
+or by collecting the pages you visit. This one does neither: it has one permission
+(`storage`, for your settings) and makes no network requests of its own.
+
+## Features
+
+- **Hide paid ads in search results.** Sponsored results carry an `aem_p4p_detail` marker
+  in their link even when the page shows no "Ad" label. Hide them, mark them, or show them.
+- **Sort by real order count.** Re-sorts the loaded search results by how often each item
+  was ordered. Item links carry the exact count (for example 12,713); bundle cards only
+  show a rounded number ("10K+ sold"), shown with a ≈.
+- **Order count on every card**, so you can compare at a glance.
+- **"Just this item" on bundle deals.** Bundle cards open a "pick more items" page; this
+  link goes straight to the single item's normal page.
+- **Store trust badge on item pages.** A round icon in the bottom-left corner: green ✓,
+  amber ! or red ✕. Click it for the details.
+- **Store ratings in the shopping cart.** Each cart item gets a chip with its store's
+  rating, so you can see which items might be better bought from another shop.
+
+All features can be switched on or off in the toolbar popup. On search pages a small bar
+in the bottom-left corner switches sorting and ad mode.
+
+## Install
+
+The extension is not in the Chrome Web Store. Install it from a release:
+
+1. Download `my-aliexpress-<version>.zip` from the
+   [latest release](../../releases/latest) and unzip it.
+2. Open `chrome://extensions` (also works in Edge, Brave, Vivaldi, Helium and other
+   Chromium browsers).
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped `my-aliexpress` folder.
+
+To update, replace the folder with the new version and click the reload icon on the
+extension card. Your settings are kept.
+
+Firefox is not supported yet.
+
+## How the store rating works
+
+The rating is a simple rule of thumb from the numbers AliExpress shows on the item page:
+
+| Check | Green | Amber | Red |
+|---|---|---|---|
+| Positive feedback | 96% or more | 93% to 96% | below 93% |
+| Followers | 300 or more | below 300 (new or small store) | |
+
+The overall verdict is the worst of the checks. The thresholds are in `judgeStore` in
+[`my-aliexpress/content.js`](my-aliexpress/content.js) if you want different ones.
+
+The cart page does not show store numbers. So the extension remembers each store's
+numbers (in your browser only) whenever you open one of its item pages, and the cart
+shows what it knows. A store you have not visited yet shows a grey "?" until you open
+one of its items.
+
+## Limits
+
+- AliExpress changes its page layout often. When a feature stops showing up, the page
+  structure probably changed; please open an issue with the page URL.
+- Sorting only re-orders the results already loaded on the page. It can't fix what
+  AliExpress's search returns.
+- Tested on the desktop site in German and English. Other languages should work but are
+  less tested.
+
+## Privacy
+
+- Permissions: `storage` only. Content scripts run only on `aliexpress.com`,
+  `aliexpress.us` and `aliexpress.ru`.
+- No requests to any server, no identifiers, no analytics.
+- Stored in your browser: your settings and the remembered store numbers (store ID, name,
+  positive feedback, followers, date). Removing the extension deletes them.
+
+## License
+
+[MIT](LICENSE)

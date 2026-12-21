@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "My AliExpress",
+  "version": "1.0.0",
+  "description": "Local-only AliExpress fixes: hide paid ads, sort by real order count, skip bundle deals, store trust badge. No network requests, no tracking.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "My AliExpress",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.aliexpress.com/*",
+        "https://*.aliexpress.us/*",
+        "https://*.aliexpress.ru/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

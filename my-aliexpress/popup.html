@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My AliExpress</title>
+<style>
+  body { width: 260px; margin: 0; padding: 12px 14px; font: 13px/1.4 system-ui, sans-serif; color: #222; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+  select { margin-left: auto; font: inherit; }
+  p { color: #666; font-size: 11.5px; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+  <h1>My AliExpress</h1>
+  <label>Paid ads
+    <select id="ads">
+      <option value="hide">Hide</option>
+      <option value="mark">Mark</option>
+      <option value="off">Show normally</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="sort"> Sort results by order count</label>
+  <label><input type="checkbox" id="orders"> Show order count on cards</label>
+  <label><input type="checkbox" id="bundle"> "Just this item" on bundle deals</label>
+  <label><input type="checkbox" id="badge"> Store trust badge on item pages</label>
+  <label><input type="checkbox" id="cart"> Store ratings in the cart</label>
+  <p>Everything runs on the page itself. No network requests, no tracking.
+     Store ratings you've seen are remembered in this browser only, so the cart can show them.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
