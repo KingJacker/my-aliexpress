@@ -3,30 +3,60 @@
 <head>
 <meta charset="utf-8">
 <title>My AliExpress</title>
-<style>
-  body { width: 260px; margin: 0; padding: 12px 14px; font: 13px/1.4 system-ui, sans-serif; color: #222; }
-  h1 { font-size: 15px; margin: 0 0 10px; }
-  label { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
-  select { margin-left: auto; font: inherit; }
-  p { color: #666; font-size: 11.5px; margin: 12px 0 0; }
-</style>
+<link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>My AliExpress</h1>
-  <label>Paid ads
-    <select id="ads">
-      <option value="hide">Hide</option>
-      <option value="mark">Mark</option>
-      <option value="off">Show normally</option>
-    </select>
-  </label>
-  <label><input type="checkbox" id="sort"> Sort results by order count</label>
-  <label><input type="checkbox" id="orders"> Show order count on cards</label>
-  <label><input type="checkbox" id="bundle"> "Just this item" on bundle deals</label>
-  <label><input type="checkbox" id="badge"> Store trust badge on item pages</label>
-  <label><input type="checkbox" id="cart"> Store ratings in the cart</label>
-  <p>Everything runs on the page itself. No network requests, no tracking.
-     Store ratings you've seen are remembered in this browser only, so the cart can show them.</p>
+  <header>
+    <img src="icons/icon48.png" width="36" height="36" alt="">
+    <div>
+      <h1>My AliExpress</h1>
+      <div class="sub"><span class="pill">Local only</span> no tracking, no affiliate links</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Search results</h2>
+    <div class="row">
+      <div class="label">Paid ads</div>
+      <div class="seg" id="ads" role="radiogroup" aria-label="Paid ads">
+        <button type="button" data-v="hide">Hide</button>
+        <button type="button" data-v="mark">Mark</button>
+        <button type="button" data-v="off">Show</button>
+      </div>
+    </div>
+    <label class="row">
+      <div class="label">Sort by order count<small>Re-orders the results already loaded</small></div>
+      <input type="checkbox" class="switch" id="sort">
+    </label>
+    <label class="row">
+      <div class="label">Order count on cards</div>
+      <input type="checkbox" class="switch" id="orders">
+    </label>
+  </section>
+
+  <section>
+    <h2>Items and cart</h2>
+    <label class="row">
+      <div class="label">"Just this item" on bundles<small>Skip the bundle picker</small></div>
+      <input type="checkbox" class="switch" id="bundle">
+    </label>
+    <label class="row">
+      <div class="label">Store badge on item pages</div>
+      <input type="checkbox" class="switch" id="badge">
+    </label>
+    <label class="row">
+      <div class="label">Store ratings in the cart</div>
+      <input type="checkbox" class="switch" id="cart">
+    </label>
+  </section>
+
+  <footer>
+    <div class="stores">
+      <span id="storeCount">0 stores remembered</span>
+      <button type="button" id="clear" class="link">Clear</button>
+    </div>
+    <a href="https://github.com/KingJacker/my-aliexpress" target="_blank" rel="noopener" id="version">GitHub</a>
+  </footer>
   <script src="popup.js"></script>
 </body>
 </html>

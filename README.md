@@ -1,4 +1,4 @@
-# My AliExpress
+# <img src="assets/icon.svg" width="36" align="top" alt=""> My AliExpress
 
 A small browser extension that makes AliExpress less annoying. Everything runs locally on
 the page: no servers, no tracking, no affiliate links, no analytics.
@@ -22,7 +22,10 @@ or by collecting the pages you visit. This one does neither: it has one permissi
 - **Store ratings in the shopping cart.** Each cart item gets a chip with its store's
   rating, so you can see which items might be better bought from another shop.
 
-All features can be switched on or off in the toolbar popup. On search pages a small bar
+<img src="docs/popup.png" width="320" align="right" alt="Settings popup">
+
+All features can be switched on or off in the toolbar popup, which also shows how many
+stores are remembered and can clear them. On search pages a small bar
 in the bottom-left corner switches sorting and ad mode.
 
 ## Install

@@ -139,6 +139,18 @@
     updateToolbar(adCount, rows.length);
   }
 
+  // The extension's logo (bag with check mark), inlined so no
+  // web_accessible_resources are needed.
+  const LOGO_SVG =
+    '<svg viewBox="0 0 128 128" width="22" height="22" aria-hidden="true">' +
+    '<defs><linearGradient id="mya-g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>' +
+    '<rect x="4" y="4" width="120" height="120" rx="30" fill="url(#mya-g)"/>' +
+    '<path d="M46 52V42a18 18 0 0 1 36 0v10" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>' +
+    '<path d="M28 50h72l-5 52a10 10 0 0 1-10 9H43a10 10 0 0 1-10-9z" fill="#fff"/>' +
+    '<path d="M46 80l12 12 24-25" fill="none" stroke="#0f766e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
+    "</svg>";
+
   // Small floating control on search pages.
   function updateToolbar(adCount, total) {
     let bar = document.getElementById("mya-toolbar");
@@ -146,22 +158,33 @@
       bar = document.createElement("div");
       bar.id = "mya-toolbar";
       bar.innerHTML =
-        '<button type="button" data-k="sort"></button>' +
-        '<button type="button" data-k="ads"></button>' +
+        '<span class="mya-logo" title="My AliExpress">' + LOGO_SVG + "</span>" +
+        '<button type="button" class="mya-tg" data-k="sort" title="Re-order loaded results by order count">' +
+        '<span class="mya-tg-dot"></span>Most orders</button>' +
+        '<span class="mya-sep"></span>' +
+        '<span class="mya-seg" role="radiogroup" aria-label="Paid ads">' +
+        '<button type="button" data-ads="hide">Hide ads</button>' +
+        '<button type="button" data-ads="mark">Mark</button>' +
+        '<button type="button" data-ads="off">Show</button></span>' +
         '<span class="mya-info"></span>';
       bar.addEventListener("click", (ev) => {
-        const k = ev.target.closest("button")?.dataset.k;
-        if (k === "sort") save({ sort: !cfg.sort });
-        if (k === "ads") save({ ads: { hide: "mark", mark: "off", off: "hide" }[cfg.ads] });
+        const b = ev.target.closest("button");
+        if (!b) return;
+        if (b.dataset.k === "sort") save({ sort: !cfg.sort });
+        if (b.dataset.ads) save({ ads: b.dataset.ads });
       });
       document.body.appendChild(bar);
     }
-    setText(bar.querySelector('[data-k="sort"]'), cfg.sort ? "Sorted: most orders ✓" : "Sort by orders");
-    setText(
-      bar.querySelector('[data-k="ads"]'),
-      { hide: "Ads: hidden", mark: "Ads: marked", off: "Ads: shown" }[cfg.ads]
-    );
-    setText(bar.querySelector(".mya-info"), `${adCount} ads in ${total} loaded`);
+    const sortBtn = bar.querySelector('[data-k="sort"]');
+    if (sortBtn.getAttribute("aria-pressed") !== String(cfg.sort)) sortBtn.setAttribute("aria-pressed", String(cfg.sort));
+    for (const b of bar.querySelectorAll("[data-ads]")) {
+      const on = String(b.dataset.ads === cfg.ads);
+      if (b.getAttribute("aria-checked") !== on) {
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", on);
+      }
+    }
+    setText(bar.querySelector(".mya-info"), `${adCount} ad${adCount === 1 ? "" : "s"} \u00b7 ${total} loaded`);
   }
 
   // ---------- bundle deals ----------
@@ -185,7 +208,7 @@
     // A <span>: it usually sits inside the card's own <a>.
     const el = document.createElement("span");
     el.className = "mya-item-link";
-    el.textContent = "Just this item \u203A";
+    el.textContent = "Just this item \u2192";
     el.title = url;
     el.setAttribute("role", "link");
     el.tabIndex = 0;
