@@ -69,3 +69,19 @@ On a live AliExpress tab, paste the code into the DevTools console with a stub
 files from a local server doesn't work: the page's security policy blocks it. AliExpress
 may re-render cards after a one-off paste; the installed extension handles that by
 rescanning.
+
+## Testing the real extension headless
+
+Chromium can load the unpacked extension headless, and AliExpress pages load fine that
+way (verified 2026-12-27):
+
+```bash
+chromium --headless=new --user-data-dir=/tmp/mya-profile --remote-debugging-port=9333 \
+  --load-extension="$PWD/my-aliexpress" --disable-extensions-except="$PWD/my-aliexpress" about:blank
+```
+
+Drive it over the DevTools protocol (Node's built-in `WebSocket` is enough). The
+extension ID of an unpacked extension comes from its absolute path: the first 32 hex
+digits of its SHA-256, with 0-f mapped to a-p. Open `chrome-extension://<id>/popup.html`
+to read or seed `chrome.storage`, for example fake stores in `storeCache` and
+`itemStores` to see red and amber chips.

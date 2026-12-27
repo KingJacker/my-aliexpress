@@ -75,7 +75,7 @@ opened. Other items from the same store stay unmarked until you open one of them
   structure probably changed; please open an issue with the page URL.
 - Sorting only re-orders the results already loaded on the page. It can't fix what
   AliExpress's search returns.
-- Tested on the desktop site in German (verified 2026-12-22). Other languages should work but are
+- Tested on the desktop site in German (verified 2026-12-27). Other languages should work but are
   less tested.
 
 ## Privacy
