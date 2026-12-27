@@ -15,6 +15,10 @@ or by collecting the pages you visit. This one does neither: it has one permissi
   was ordered. Item links carry the exact count (for example 12,713); bundle cards only
   show a rounded number ("10K+ sold"), shown with a ≈.
 - **Order count on every card**, so you can compare at a glance.
+- **Store rating on items you already opened.** Search cards of items whose page you
+  opened before get a small chip ("✕ Seen · 89% · 120"), so you can skip items you
+  already ruled out because of a bad store. Optionally hide those items: red stores only,
+  or red and amber. The search bar shows how many were hidden.
 - **"Just this item" on bundle deals.** Bundle cards open a "pick more items" page; this
   link goes straight to the single item's normal page.
 - **Store trust badge on item pages.** A round icon in the bottom-left corner: green ✓,
@@ -61,6 +65,10 @@ numbers (in your browser only) whenever you open one of its item pages, and the 
 shows what it knows. A store you have not visited yet shows a grey "?" until you open
 one of its items.
 
+Search cards don't show which store sells an item. So the extension also remembers which
+store each opened item belongs to, and search cards show a chip only for items you have
+opened. Other items from the same store stay unmarked until you open one of them.
+
 ## Limits
 
 - AliExpress changes its page layout often. When a feature stops showing up, the page
@@ -75,8 +83,10 @@ one of its items.
 - Permissions: `storage` only. Content scripts run only on `aliexpress.com`,
   `aliexpress.us` and `aliexpress.ru`.
 - No requests to any server, no identifiers, no analytics.
-- Stored in your browser: your settings and the remembered store numbers (store ID, name,
-  positive feedback, followers, date). Removing the extension deletes them.
+- Stored in your browser: your settings, the remembered store numbers (store ID, name,
+  positive feedback, followers, date) and, for each item page you opened, its item ID,
+  store ID and date (up to 5,000 items). "Clear" in the popup deletes the store numbers
+  and the item list; removing the extension deletes everything.
 
 ## Development
 

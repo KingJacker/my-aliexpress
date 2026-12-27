@@ -8,17 +8,24 @@
 //   bundle   "Just this item" link on bundle-deal cards
 //   badge    store trust badge on item pages
 //   cart     store rating next to each item in the shopping cart
+//   seen     store rating on search cards of items already opened
+//   skip     hide search cards of opened items from a risky store:
+//            "off", "bad" (red only) or "warn" (red and amber)
 //
 // Store numbers are not available on the cart page. Each time an item
 // page is opened, its store's numbers are remembered in
 // chrome.storage.local ("storeCache"); the cart shows what is known.
+// The item's store is remembered too ("itemStores"), so search cards
+// of items opened before can show their store's rating.
 (() => {
   "use strict";
 
-  const DEFAULTS = { ads: "hide", sort: false, orders: true, bundle: true, badge: true, cart: true };
+  const DEFAULTS = { ads: "hide", sort: false, orders: true, bundle: true, badge: true, cart: true, seen: true, skip: "off" };
   let cfg = { ...DEFAULTS };
   let storeCache = {}; // storeId -> { name, pos, followers, t }
   const CACHE_MAX = 500;
+  let itemStores = {}; // itemId -> { s: storeId, t }
+  const ITEMS_MAX = 5000;
 
   // ---------- number parsing ----------
 
@@ -93,6 +100,7 @@
     if (!list) return;
     const slots = [...list.children];
     let adCount = 0;
+    let skipCount = 0;
     const rows = [];
 
     slots.forEach((slot, i) => {
@@ -121,6 +129,12 @@
         tag.remove();
       }
 
+      // Store rating of items opened before; optionally hide risky ones
+      const level = seenChip(card);
+      const skip = !!level && level !== "good" && (cfg.skip === "warn" || (cfg.skip === "bad" && level === "bad"));
+      if (skip) skipCount++;
+      slot.classList.toggle("mya-skip-hidden", skip);
+
       // Bundle cards: add a direct item link
       if (cfg.bundle) addBundleLink(card);
     });
@@ -136,7 +150,7 @@
       rows.forEach((r) => (r.slot.style.order = ""));
     }
 
-    updateToolbar(adCount, rows.length);
+    updateToolbar(adCount, skipCount, rows.length);
   }
 
   // The extension's logo (bag with check mark), inlined so no
@@ -152,7 +166,7 @@
     "</svg>";
 
   // Small floating control on search pages.
-  function updateToolbar(adCount, total) {
+  function updateToolbar(adCount, skipCount, total) {
     let bar = document.getElementById("mya-toolbar");
     if (!bar) {
       bar = document.createElement("div");
@@ -184,7 +198,8 @@
         b.setAttribute("aria-checked", on);
       }
     }
-    setText(bar.querySelector(".mya-info"), `${adCount} ad${adCount === 1 ? "" : "s"} \u00b7 ${total} loaded`);
+    const skipped = skipCount ? ` \u00b7 ${skipCount} risky store${skipCount === 1 ? "" : "s"} hidden` : "";
+    setText(bar.querySelector(".mya-info"), `${adCount} ad${adCount === 1 ? "" : "s"}${skipped} \u00b7 ${total} loaded`);
   }
 
   // ---------- bundle deals ----------
@@ -348,11 +363,26 @@
     chrome.storage.local.set({ storeCache });
   }
 
+  // Remembers which store sells an item, for the search chips.
+  function rememberItem(itemId, s) {
+    if (!s.id || s.pos === null) return;
+    if (itemStores[itemId]?.s === s.id) return;
+    itemStores[itemId] = { s: s.id, t: Date.now() };
+    const ids = Object.keys(itemStores);
+    if (ids.length > ITEMS_MAX) {
+      ids.sort((a, b) => itemStores[a].t - itemStores[b].t)
+        .slice(0, ids.length - ITEMS_MAX)
+        .forEach((id) => delete itemStores[id]);
+    }
+    chrome.storage.local.set({ itemStores });
+  }
+
   function processItemPage() {
     if (!/\/item\/\d+\.html/.test(location.pathname)) return;
     const info = readItemStore();
     if (!info) return;
     rememberStore(info);
+    rememberItem(location.pathname.match(/\/item\/(\d+)\.html/)[1], info);
     if (!cfg.badge) return;
     const nameLink = info.href ? { href: info.href } : null;
     const storeName = info.name;
@@ -422,6 +452,44 @@
     else document.body.append(root);
   }
 
+  // ---------- search: items opened before ----------
+
+  function cardItemId(card) {
+    const m = (card.getAttribute("href") || "").match(/\/item\/(\d+)\.html/);
+    return m ? m[1] : idFromBundleHref(card.href);
+  }
+
+  // Chip on a search card whose item page was opened before.
+  // Items never opened get no chip: search cards don't name the store.
+  // Returns the store's verdict level, or null when unknown.
+  function seenChip(card) {
+    let chip = card.querySelector(":scope .mya-seen-chip");
+    const id = cardItemId(card);
+    const known = id && itemStores[id] ? storeCache[itemStores[id].s] : null;
+    const verdict = known ? judgeStore(known.pos, known.followers) : null;
+    if (!verdict || !cfg.seen) {
+      chip?.remove();
+      return verdict ? verdict.level : null;
+    }
+    const state = verdict.level + "|" + known.pos + "|" + known.followers + "|" + known.t;
+    if (chip && chip.dataset.state === state) return verdict.level;
+    if (!chip) {
+      chip = el("div", "mya-seen-chip");
+      card.appendChild(chip);
+    }
+    chip.dataset.state = state;
+    chip.className = "mya-seen-chip mya-" + verdict.level;
+    const v = VERDICT[verdict.level];
+    const parts = [`${known.pos}%`];
+    if (known.followers !== null) parts.push(fmtCompact(known.followers));
+    chip.replaceChildren(el("span", "mya-dot", v.icon), el("span", "", "Seen \u00b7 " + parts.join(" \u00b7 ")));
+    chip.title =
+      `${v.title}: ${known.name}\n` +
+      verdict.checks.map((c) => `${c.label}: ${c.value} (${c.note})`).join("\n") +
+      `\n\nYou opened this item before. Numbers seen ${ageText(known.t)}.`;
+    return verdict.level;
+  }
+
   // ---------- shopping cart ----------
 
   function ageText(t) {
@@ -484,6 +552,7 @@
     if (area !== "local") return;
     for (const [k, v] of Object.entries(changes)) {
       if (k === "storeCache") storeCache = v.newValue || {};
+      else if (k === "itemStores") itemStores = v.newValue || {};
       else cfg[k] = v.newValue;
     }
     if (!cfg.cart) document.querySelectorAll(".mya-cart-chip").forEach((c) => c.remove());
@@ -506,9 +575,11 @@
     }, 400);
   });
 
-  chrome.storage.local.get({ ...DEFAULTS, storeCache: {} }, (stored) => {
+  chrome.storage.local.get({ ...DEFAULTS, storeCache: {}, itemStores: {} }, (stored) => {
     storeCache = stored.storeCache || {};
+    itemStores = stored.itemStores || {};
     delete stored.storeCache;
+    delete stored.itemStores;
     cfg = { ...DEFAULTS, ...stored };
     run();
     observer.observe(document.documentElement, { childList: true, subtree: true });

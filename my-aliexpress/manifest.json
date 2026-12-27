@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "My AliExpress",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local-only AliExpress fixes: hide paid ads, sort by real order count, skip bundle deals, store trust badge. No network requests, no tracking.",
   "permissions": [
     "storage"

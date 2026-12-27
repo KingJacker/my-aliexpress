@@ -1,5 +1,5 @@
 // Keep these defaults in sync with DEFAULTS in content.js.
-const DEFAULTS = { ads: "hide", sort: false, orders: true, bundle: true, badge: true, cart: true };
+const DEFAULTS = { ads: "hide", sort: false, orders: true, bundle: true, badge: true, cart: true, seen: true, skip: "off" };
 
 const set = (patch) => chrome.storage.local.set(patch);
 
@@ -12,20 +12,22 @@ chrome.storage.local.get({ ...DEFAULTS, storeCache: {} }, (cfg) => {
     el.addEventListener("change", () => set({ [key]: el.checked }));
   }
 
-  // Segmented control for ads
-  const seg = document.getElementById("ads");
-  const paint = (value) =>
-    seg.querySelectorAll("button").forEach((b) => {
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", String(b.dataset.v === value));
+  // Segmented controls (ads, skip)
+  for (const seg of document.querySelectorAll(".seg")) {
+    const key = seg.id;
+    const paint = (value) =>
+      seg.querySelectorAll("button").forEach((b) => {
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", String(b.dataset.v === value));
+      });
+    paint(cfg[key]);
+    seg.addEventListener("click", (ev) => {
+      const v = ev.target.closest("button")?.dataset.v;
+      if (!v) return;
+      paint(v);
+      set({ [key]: v });
     });
-  paint(cfg.ads);
-  seg.addEventListener("click", (ev) => {
-    const v = ev.target.closest("button")?.dataset.v;
-    if (!v) return;
-    paint(v);
-    set({ ads: v });
-  });
+  }
 
   // Remembered stores
   const count = document.getElementById("storeCount");
@@ -42,7 +44,7 @@ chrome.storage.local.get({ ...DEFAULTS, storeCache: {} }, (cfg) => {
       clear.textContent = "Click again to clear";
       return;
     }
-    set({ storeCache: {} });
+    set({ storeCache: {}, itemStores: {} });
     clear.classList.remove("confirm");
     clear.textContent = "Clear";
     showCount(0);

@@ -16,6 +16,9 @@ No build step, no dependencies.
 
 - **Load:** `chrome://extensions` > Developer mode > Load unpacked > `my-aliexpress/`.
   After an edit, click reload on the extension and refresh the AliExpress tab.
+- **Storage keys** (`chrome.storage.local`): the settings, `storeCache` (store ID to
+  numbers, max 500) and `itemStores` (item ID to store ID, max 5,000). Oldest entries
+  are dropped first. The popup's "Clear" empties both caches.
 - **Settings defaults** live in two places: `DEFAULTS` in `content.js` and in `popup.js`.
   Keep them in sync.
 - **Icons:** `rsvg-convert -w N -h N assets/icon.svg -o my-aliexpress/icons/iconN.png`
@@ -43,6 +46,11 @@ No build step, no dependencies.
 - **Store numbers aren't in any HTML.** Item, store and feedback pages load them through
   signed internal API calls. That's why the cart relies on `storeCache`, which is filled
   when item pages are visited. Don't try to call those APIs.
+- **Search cards don't name the store:** no store link, ID or name, only the item ID in
+  the link. That's why item pages also fill `itemStores` (item ID to store ID); the
+  search chip and the "hide risky stores" option (`skip`) only work for items opened
+  before. The "Vorschau anzeigen" quick-view
+  button was not checked for store data.
 - **Paid ads** have `aem_p4p_detail` or `search_p4p_id` in their link. Some locales also
   show a text label ("Werbeanzeige" in German), but the link marker is the reliable signal.
 - **Exact order count:** item links carry `pdp_ext_f={"order":"12713",...}`. Bundle cards

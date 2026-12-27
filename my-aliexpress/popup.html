@@ -32,6 +32,18 @@
       <div class="label">Order count on cards</div>
       <input type="checkbox" class="switch" id="orders">
     </label>
+    <label class="row">
+      <div class="label">Store rating on items you opened<small>Spot items already checked</small></div>
+      <input type="checkbox" class="switch" id="seen">
+    </label>
+    <div class="row">
+      <div class="label">Hide risky stores<small>Items you opened before</small></div>
+      <div class="seg" id="skip" role="radiogroup" aria-label="Hide items from risky stores">
+        <button type="button" data-v="off">Off</button>
+        <button type="button" data-v="bad" title="Hide items from red stores">Red</button>
+        <button type="button" data-v="warn" title="Hide items from red and amber stores">Amber</button>
+      </div>
+    </div>
   </section>
 
   <section>
