@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "AliExport",
+  "version": "0.1.0",
+  "description": "Turns an AliExpress item page into a clean data sheet: specs, variants and description, without prices or recommendations. Print it or save it as PDF.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "AliExport: data sheet of this item",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.aliexpress.com/item/*",
+        "https://*.aliexpress.us/item/*",
+        "https://*.aliexpress.ru/item/*"
+      ],
+      "js": [
+        "clean.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://github.com/KingJacker/my-aliexpress/tree/main/aliexport"
+}

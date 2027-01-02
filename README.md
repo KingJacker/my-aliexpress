@@ -88,6 +88,14 @@ opened. Other items from the same store stay unmarked until you open one of them
   store ID and date (up to 5,000 items). "Clear" in the popup deletes the store numbers
   and the item list; removing the extension deletes everything.
 
+## AliExport: product data sheets
+
+This repository also holds a second, separate extension:
+[AliExport](aliexport/). On an item page it builds a clean data sheet (specifications,
+variants, product images and the seller's description, without prices, reviews or
+recommendations) that you can print or save as a PDF. See [aliexport/README.md](aliexport/README.md)
+for how to install and use it.
+
 ## Development
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for how to work on it, how releases are made, and

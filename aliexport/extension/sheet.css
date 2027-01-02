@@ -1,0 +1,137 @@
+:root {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #0f766e;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f4f6;
+  color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- toolbar (screen only) ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.toolbar .hint { color: var(--muted); font-size: 12px; margin-left: auto; }
+button.primary {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary:hover { filter: brightness(1.1); }
+
+/* ---------- sheet ---------- */
+main {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 36px 44px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.empty { color: var(--muted); }
+h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; }
+h2 {
+  margin: 28px 0 10px;
+  padding-bottom: 4px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+.meta { margin: 0; color: var(--muted); font-size: 12px; }
+.meta a { color: inherit; }
+.head { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: start; }
+.head.noimage { grid-template-columns: 1fr; }
+.hero { width: 200px; }
+
+table.specs { width: 100%; border-collapse: collapse; }
+table.specs th, table.specs td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+table.specs th { width: 38%; font-weight: 600; color: #374151; }
+table.specs tr:nth-child(odd) { background: #f9fafb; }
+
+.variant-name { margin: 10px 0 4px; font-weight: 600; }
+ul.options { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+ul.options li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+}
+ul.options li.noimg { padding-left: 8px; }
+ul.options li.selected { border-color: var(--accent); background: #ecfdf5; }
+ul.options img { width: 32px; height: 32px; object-fit: cover; border-radius: 4px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+/* Description: seller HTML, flattened by clean.js */
+.desc { overflow-wrap: anywhere; }
+.desc img { display: block; max-width: 100%; height: auto; margin: 8px auto; }
+.desc table { border-collapse: collapse; margin: 8px 0; }
+.desc td, .desc th { border: 1px solid var(--line); padding: 4px 8px; }
+.desc p { margin: 0 0 6px; }
+
+/* Removable images */
+figure.pic { position: relative; margin: 0; }
+figure.pic img { display: block; width: 100%; height: auto; }
+.desc figure.pic img { width: auto; max-width: 100%; margin: 8px auto; }
+figure.pic button.drop {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 24, 39, 0.75);
+  color: #fff;
+  font: 700 16px/26px system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+figure.pic:hover button.drop, figure.pic button.drop:focus { opacity: 1; }
+
+section.off { display: none; }
+
+/* ---------- print ---------- */
+@page { size: A4; margin: 12mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .toolbar, button.drop { display: none !important; }
+  main { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  h2 { break-after: avoid; }
+  img, figure.pic, tr, ul.options li { break-inside: avoid; }
+  /* A4 minus margins is 273mm tall; a taller image would be cut across pages. */
+  .desc img, .gallery img { max-height: 260mm; width: auto; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .gallery img { max-height: 80mm; }
+  .meta a { text-decoration: none; }
+}
