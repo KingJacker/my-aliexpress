@@ -1,15 +1,5 @@
 # Changelog
 
-## AliExport 0.1.0 (2027-01-02)
-
-- New, separate extension in `aliexport/`: turns an item page into a printable data
-  sheet (title, store, full specification list, variants, product images, cleaned
-  description). Store banners and category tiles in the description are dropped
-  (linked images and images under 300 px). Sections can be hidden and single images
-  removed before printing; tall images are scaled to one page each.
-- Reads the rendered page instead of AliExpress's internal API: the description URL
-  needs a key and token that only a signed API call returns.
-
 ## 1.2.0 (2026-12-27)
 
 - Store rating chip on search cards of items you opened before ("Seen · 98.6% · 2.6M",

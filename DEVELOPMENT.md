@@ -9,8 +9,6 @@ How to work on My AliExpress, and the AliExpress page quirks that break things q
   - `popup.html` / `popup.css` / `popup.js`: settings popup.
   - `icons/`: PNGs rendered from `assets/icon.svg`.
 - `assets/icon.svg`: icon source. `docs/`: images for the README.
-- `aliexport/`: the second extension (data sheets). Its own `README.md` covers layout,
-  testing and the item-page quirks it depends on.
 
 No build step, no dependencies.
 
